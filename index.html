@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Day2Day Family</title><meta name="theme-color" content="#12343B">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--ink:#12343B;--sun:#F2B632;--bg:#F4F6F2;--c:#fff;--t:#17262a;--m:#66767a;--ln:#dfe5e1;--no:#c0392b;--ok:#2e8b57}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1b1e;--c:#16282c;--t:#eaf1ef;--m:#93a6a9;--ln:#26403f}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.4 system-ui,"Noto Sans Telugu",sans-serif;background:var(--bg);color:var(--t);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+header h1{font-size:18px;margin:0;flex:1}
+header button{background:var(--sun);color:var(--ink);border:0;border-radius:8px;padding:6px 10px;font-weight:700}
+main{padding:12px;max-width:640px;margin:auto}
+.card{background:var(--c);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stats div{background:var(--ink);color:#fff;border-radius:14px;padding:12px}.stats b{font-size:22px;display:block;color:var(--sun)}
+.chips,.kidbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.chips button,.kid{flex:none;border:1px solid var(--ln);background:var(--c);color:var(--t);border-radius:20px;padding:7px 14px}
+.chips button.on,.kid.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kid{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--sun);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:24px}
+.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1;min-width:0}.row .mic{flex:none;width:46px}
+input{font:inherit;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--t)}
+.mic,.go,[data-plus]{border:0;border-radius:10px;padding:10px;font:inherit;font-weight:700}
+.mic{background:var(--sun)}.go{background:var(--ink);color:#fff}[data-plus]{background:var(--bg);color:var(--t);border:1px solid var(--ln)}
+.it{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln)}
+.it span{flex:1}.it small{display:block;color:var(--m)}.it button{background:none;border:0;font-size:18px;color:var(--t)}
+.it.dn span{text-decoration:line-through;opacity:.5}.it.od small{color:var(--no)}
+.cam{display:inline-block;margin:0 8px 8px 0;color:var(--m);font-size:13px}
+.bars{display:flex;gap:4px;align-items:flex-end;height:44px;margin:6px 0}.bars i{flex:1;background:var(--sun);border-radius:3px;min-height:3px}
+.kh{display:flex;align-items:center;gap:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin-bottom:12px}
+.cal b{font-size:12px;color:var(--m)}.cal button{position:relative;border:0;border-radius:8px;background:var(--c);color:var(--t);padding:8px 0}
+.cal .tdy{outline:2px solid var(--sun)}.cal .sel{background:var(--ink);color:#fff}
+.cal u{position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--no)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:var(--m);padding:8px 0;font-size:20px}nav button small{display:block;font-size:11px}nav .on{color:var(--ink);font-weight:800;box-shadow:inset 0 3px var(--sun)}
+@media(prefers-color-scheme:dark){nav .on{color:var(--sun)}}
+#auth{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}#auth[hidden]{display:none}#af{width:100%;max-width:360px;display:grid;gap:10px}#af h2{margin:0}#af button:not(.go){background:none;border:0;color:var(--m);padding:6px;font:inherit}#am{color:var(--no);margin:0;min-height:1.2em}
+.empty{color:var(--m);text-align:center;padding:12px}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+</style></head><body>
+<header><h1 id="ttl"></h1><button id="inst" hidden>⬇ Install</button><button id="out" hidden title="Logout">⎋</button><button id="lang"></button></header>
+<div id="auth" hidden><form id="af" class="card"><h2 id="at"></h2><input id="em" type="email" required autocomplete="email" inputmode="email"><input id="pw" type="password" required minlength="6"><button class="go" id="as"></button><p id="am" role="alert"></p><button type="button" id="tog"></button><button type="button" id="fg"></button><button type="button" id="lang2"></button></form></div>
+<main id="main"></main><nav id="nav"></nav><div id="toast"></div>
+<script type="module">
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import{initializeFirestore,persistentLocalCache,doc,setDoc,onSnapshot}from'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+// PASTE your Firebase web config here (Firebase Console > Project settings > Your apps)
+const firebaseConfig={apiKey:"AIzaSyB4qbcD0OV24r_NRaA0iC-O0vYjb5CTVOE",authDomain:"manusha-dailyapp.firebaseapp.com",projectId:"manusha-dailyapp",appId:"1:994309999556:web:b1a37f7e313f28cb98f291"};
+const $=s=>document.querySelector(s),L=localStorage;
+const T={en:{dash:'Dashboard',home:'Home',personal:'Personal',kids:'Kids',ph:'Type or tap 🎤 to speak',add:'Add',study:'Study time',subj:'Subject (optional)',start:'Start',stop:'Stop',min:'min',today:'Today',pending:'pending',owe:'Bills & dues pending',spent:'Spent today',soon:'Due in 7 days / overdue',none:'Nothing here yet',newsec:'Name of new tab',name:'Name',photo:'Change photo',nov:'Voice is not supported in this browser. Use Chrome.',busy:'Timer is running for another child',week:'Last 7 days'},
+te:{dash:'డాష్‌బోర్డ్',home:'ఇల్లు',personal:'వ్యక్తిగతం',kids:'పిల్లలు',ph:'టైప్ చేయండి లేదా 🎤 నొక్కి మాట్లాడండి',add:'జోడించు',study:'చదువు సమయం',subj:'సబ్జెక్ట్ (ఐచ్ఛికం)',start:'మొదలు',stop:'ఆపు',min:'నిమి',today:'ఈ రోజు',pending:'పెండింగ్',owe:'పెండింగ్ బిల్లులు & బకాయిలు',spent:'ఈ రోజు ఖర్చు',soon:'7 రోజుల్లో / గడువు దాటినవి',none:'ఇంకా ఏమీ లేదు',newsec:'కొత్త ట్యాబ్ పేరు',name:'పేరు',photo:'ఫోటో మార్చు',nov:'ఈ బ్రౌజర్‌లో వాయిస్ పని చేయదు. Chrome వాడండి.',busy:'వేరే పిల్లవాడికి టైమర్ నడుస్తోంది',week:'గత 7 రోజులు'}};
+const SEC={home:[
+{id:'groc',n:['Groceries','కిరాణా సరుకులు']},{id:'fruit',n:['Fruits','పండ్లు']},{id:'med',n:['Medicines','మందులు']},
+{id:'bill',n:['Bills & recharges','బిల్లులు & రీఛార్జ్'],d:1,a:1},{id:'exp',n:['Daily expenses','రోజువారీ ఖర్చులు'],a:1}],
+personal:[{id:'task',n:['Tasks & calendar','పనులు & క్యాలెండర్'],d:1},{id:'goal',n:['Goals','లక్ష్యాలు']},{id:'dates',n:['Important dates','ముఖ్యమైన తేదీలు'],d:1},
+{id:'due',n:['Pending dues','చెల్లించాల్సినవి'],d:1,a:1},{id:'note',n:['Notes','నోట్స్']}],
+kids:[{id:'study',n:['Study time','చదువు సమయం']},{id:'school',n:['School','స్కూల్'],d:1},{id:'tuit',n:['Tuition','ట్యూషన్'],d:1},{id:'chess',n:['Chess','చెస్'],d:1},{id:'dance',n:['Dance','డాన్స్'],d:1}]};
+const DEF=()=>({lang:'en',kids:[{n:'Sreesh',p:''},{n:'Srikar',p:''}],items:[],study:[],timer:null,custom:{home:[],personal:[],kids:[]}});let S=DEF(),uid=null,K='d2d';
+let tab='dash',ki=0,calDay=null,cur={},dp=null;
+const t=k=>T[S.lang][k]||k,li=()=>S.lang=='te'?1:0,secs=x=>[...SEC[x],...S.custom[x]];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>ymd(new Date());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const av=k=>k.p?`<img class="av" src="${k.p}" alt="">`:`<span class="av">${['🧒','👦'][S.kids.indexOf(k)]||esc(k.n[0]||'?')}</span>`;
+const mins=(k,d)=>S.study.filter(x=>x.kid==k&&x.date==d).reduce((a,x)=>a+x.min,0);
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)};
+const push=()=>uid&&setDoc(doc(db,'users',uid),{data:JSON.stringify(S),t:Date.now()}).catch(()=>toast('⚠ sync'));
+const save=()=>{L[K]=JSON.stringify(S);push();render()};
+function mic(inp){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||!inp)return toast(t('nov'));const r=new R();r.lang=S.lang=='te'?'te-IN':'en-IN';r.onresult=e=>{inp.value=(inp.value+' '+e.results[0][0].transcript).trim()};r.onerror=()=>toast('🎤 ✕');r.start();toast('🎤 …')}
+function pic(f,i){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.kids[i].p=c.toDataURL('image/jpeg',.8);save()};im.src=r.result};r.readAsDataURL(f)}
+function row(i){const od=i.date&&i.date<today()&&!i.done;return `<div class="it ${i.done?'dn':''} ${od?'od':''}"><button data-done="${i.id}">${i.done?'☑':'☐'}</button><span>${esc(i.text)}<small>${i.kid!=null?esc(S.kids[i.kid].n)+' ':''}${i.date?'📅 '+i.date+' ':''}${i.amt?'₹'+i.amt:''}</small></span><button data-del="${i.id}">✕</button></div>`}
+function dash(){const td=today(),wk=ymd(new Date(Date.now()+6048e5)),pend=S.items.filter(i=>!i.done);
+const owe=pend.filter(i=>i.sec=='bill'||i.sec=='due').reduce((a,i)=>a+i.amt,0),sp=S.items.filter(i=>i.sec=='exp'&&i.cd==td).reduce((a,i)=>a+i.amt,0);
+const soon=pend.filter(i=>i.date&&i.date<=wk).sort((a,b)=>a.date<b.date?-1:1).slice(0,15);
+const kc=S.kids.map((k,i)=>{const b=[...Array(7)].map((_,j)=>`<i style="height:${Math.min(100,mins(i,ymd(new Date(Date.now()-(6-j)*864e5)))/1.2+4)}%"></i>`).join('');
+return `<div class="card"><div class="kh">${av(k)}<b>${esc(k.n)}</b></div><p>📚 ${t('today')}: <b>${mins(i,td)} ${t('min')}</b> · ${pend.filter(x=>x.kid===i).length} ${t('pending')}</p><div class="bars" title="${t('week')}">${b}</div><small>${t('week')}</small></div>`}).join('');
+return `<div class="stats"><div><b>₹${owe}</b>${t('owe')}</div><div><b>₹${sp}</b>${t('spent')}</div></div>${kc}<div class="card"><h3>⏰ ${t('soon')}</h3>${soon.map(row).join('')||`<div class="empty">${t('none')}</div>`}</div>`}
+function cal(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),f=new Date(y,m,1).getDay(),dm=new Date(y,m+1,0).getDate();
+let h=`<div class="card"><h3>${n.toLocaleDateString(S.lang=='te'?'te-IN':'en-IN',{month:'long',year:'numeric'})}</h3><div class="cal">`+'SMTWTFS'.split('').map(d=>`<b>${d}</b>`).join('');
+for(let i=0;i<f;i++)h+='<i></i>';for(let d=1;d<=dm;d++){const k=ymd(new Date(y,m,d));h+=`<button data-day="${k}" class="${k==today()?'tdy':''} ${k==calDay?'sel':''}">${d}${S.items.some(x=>x.tab=='personal'&&x.date==k)?'<u></u>':''}</button>`}return h+'</div></div>'}
+const fmt=()=>{const s=Math.floor((Date.now()-S.timer.t)/1e3);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function study(){const run=S.timer&&S.timer.kid==ki,td=S.study.filter(x=>x.kid==ki&&x.date==today());
+return `<div class="card"><h3>⏱ ${t('study')} <span id="el">${run?fmt():''}</span></h3><form data-sform><div class="row"><input name="subj" placeholder="${t('subj')}" ${run?'disabled':''}><button type="button" class="mic">🎤</button></div><div class="row"><button class="go">${run?'■ '+t('stop'):'▶ '+t('start')}</button><button type="button" data-plus>+15 ${t('min')}</button></div></form><p>${t('today')}: <b>${mins(ki,today())} ${t('min')}</b></p>${td.map(x=>`<div class="it"><span>${esc(x.subj||'—')}</span><small>${x.min} ${t('min')}</small></div>`).join('')}</div>`}
+const form=s=>`<form class="card" data-add><div class="row"><input name="text" placeholder="${t('ph')}" autocomplete="off" required><button type="button" class="mic">🎤</button></div><div class="row">${s.d?'<input type="date" name="date">':''}${s.a?'<input type="number" name="amt" inputmode="decimal" placeholder="₹">':''}<button class="go">${t('add')}</button></div></form>`;
+function page(){const ss=secs(tab);if(!ss.find(s=>s.id==cur[tab]))cur[tab]=ss[0].id;const s=ss.find(x=>x.id==cur[tab]);let h='';
+if(tab=='kids')h+=`<div class="kidbar">${S.kids.map((k,i)=>`<button class="kid ${i==ki?'on':''}" data-kid="${i}">${av(k)}<b>${esc(k.n)}</b></button>`).join('')}</div><label class="cam">📷 ${t('photo')}<input type="file" accept="image/*" hidden data-photo="${ki}"></label><button class="cam" data-ren style="background:none;border:0">✏️ ${t('name')}</button>`;
+h+=`<div class="chips">${ss.map(x=>`<button data-sec="${x.id}" class="${x.id==s.id?'on':''}">${x.n[li()]}</button>`).join('')}<button data-newsec>＋</button></div>`;
+if(tab=='personal'&&s.id=='task')h+=cal();
+if(tab=='kids'&&s.id=='study')return h+study();
+const l=S.items.filter(i=>i.tab==tab&&i.sec==s.id&&(tab!='kids'||i.kid==ki)&&(!calDay||i.date==calDay)).sort((a,b)=>a.done-b.done||(a.date||'z').localeCompare(b.date||'z'));
+return h+form(s)+`<div class="card">${l.map(row).join('')||`<div class="empty">${t('none')}</div>`}</div>`}
+function render(){$('#nav').innerHTML=[['dash','📊'],['home','🛒'],['personal','👤'],['kids','🧒']].map(([k,i])=>`<button data-tab="${k}" class="${tab==k?'on':''}">${i}<small>${t(k)}</small></button>`).join('');
+$('#ttl').textContent='Day2Day · '+t(tab);$('#lang').textContent=S.lang=='te'?'EN':'తెలుగు';document.documentElement.lang=S.lang;$('#main').innerHTML=tab=='dash'?dash():page();authUI()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.classList.contains('mic'))return mic(b.previousElementSibling);
+if(d.tab){tab=d.tab;calDay=null;return render()}
+if(d.sec){cur[tab]=d.sec;calDay=null;return render()}
+if(d.kid){ki=+d.kid;return render()}
+if(d.day){calDay=calDay==d.day?null:d.day;return render()}
+if(d.done){const x=S.items.find(i=>i.id==d.done);x.done=!x.done;return save()}
+if(d.del){S.items=S.items.filter(i=>i.id!=d.del);return save()}
+if(b.hasAttribute('data-newsec')){const n=prompt(t('newsec'));if(n){const id='c'+Date.now();S.custom[tab].push({id,n:[n,n],d:1,a:1});cur[tab]=id;save()}return}
+if(b.hasAttribute('data-ren')){const n=prompt(t('name'),S.kids[ki].n);if(n){S.kids[ki].n=n.trim();save()}return}
+if(b.hasAttribute('data-plus')){S.study.push({kid:ki,date:today(),min:15,subj:''});return save()}
+if(b.id=='lang'||b.id=='lang2'){S.lang=S.lang=='te'?'en':'te';return save()}
+if(b.id=='inst'&&dp){dp.prompt();dp=null;b.hidden=true}});
+document.addEventListener('change',e=>{const f=e.target.dataset.photo;if(f!=null&&e.target.files[0])pic(e.target.files[0],+f)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
+if(f.hasAttribute('data-sform')){if(S.timer){if(S.timer.kid!=ki)return toast(t('busy'));S.study.push({kid:ki,date:today(),min:Math.max(1,Math.round((Date.now()-S.timer.t)/6e4)),subj:S.timer.subj});S.timer=null}else S.timer={kid:ki,t:Date.now(),subj:(v.subj||'').trim()};return save()}
+S.items.push({id:Date.now()+'',tab,sec:cur[tab],kid:tab=='kids'?ki:null,text:v.text.trim(),date:v.date||'',amt:+v.amt||0,done:false,cd:today()});save()});
+setInterval(()=>{const el=$('#el');if(el&&S.timer&&S.timer.kid==ki)el.textContent=fmt()},1000);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').hidden=false});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+Object.assign(T.en,{email:'Email',pass:'Password (6+ characters)',signin:'Sign in',signup:'Create account',forgot:'Forgot password?',toUp:'New here? Create account',toIn:'Have an account? Sign in',resetSent:'Reset link sent to your email',wrong:'Wrong email or password',inuse:'This email already has an account',weak:'Password needs at least 6 characters',bademail:'Enter a valid email',net:'No internet connection',many:'Too many tries. Wait a few minutes',cfg:'Add your Firebase config in index.html'});
+Object.assign(T.te,{email:'ఇమెయిల్',pass:'పాస్‌వర్డ్ (6+ అక్షరాలు)',signin:'సైన్ ఇన్',signup:'ఖాతా సృష్టించు',forgot:'పాస్‌వర్డ్ మర్చిపోయారా?',toUp:'కొత్తవారా? ఖాతా సృష్టించండి',toIn:'ఖాతా ఉందా? సైన్ ఇన్',resetSent:'రీసెట్ లింక్ ఇమెయిల్‌కు పంపాము',wrong:'ఇమెయిల్ లేదా పాస్‌వర్డ్ తప్పు',inuse:'ఈ ఇమెయిల్‌తో ఖాతా ఇప్పటికే ఉంది',weak:'పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి',bademail:'సరైన ఇమెయిల్ ఇవ్వండి',net:'ఇంటర్నెట్ లేదు',many:'చాలాసార్లు ప్రయత్నించారు. కొంతసేపు ఆగండి',cfg:'index.html లో Firebase config పెట్టండి'});
+let mode='in',auth,db,unsub;const cfgOk=!firebaseConfig.apiKey.startsWith('PASTE');
+const msg=x=>$('#am').textContent=x;
+const err=x=>({'auth/invalid-credential':t('wrong'),'auth/wrong-password':t('wrong'),'auth/user-not-found':t('wrong'),'auth/email-already-in-use':t('inuse'),'auth/weak-password':t('weak'),'auth/invalid-email':t('bademail'),'auth/network-request-failed':t('net'),'auth/too-many-requests':t('many')}[x.code]||x.code);
+function authUI(){$('#at').textContent='Day2Day · '+t(mode=='in'?'signin':'signup');$('#em').placeholder=t('email');$('#pw').placeholder=t('pass');$('#pw').autocomplete=mode=='in'?'current-password':'new-password';$('#as').textContent=t(mode=='in'?'signin':'signup');$('#tog').textContent=t(mode=='in'?'toUp':'toIn');$('#fg').textContent=t('forgot');$('#fg').hidden=mode!='in';$('#lang2').textContent=$('#lang').textContent}
+$('#tog').onclick=()=>{mode=mode=='in'?'up':'in';msg('');authUI()};
+$('#fg').onclick=async()=>{const e=$('#em').value.trim();if(!e)return msg(t('bademail'));if(!cfgOk)return msg(t('cfg'));try{await sendPasswordResetEmail(auth,e);msg(t('resetSent'))}catch(x){msg(err(x))}};
+$('#af').onsubmit=async e=>{e.preventDefault();e.stopPropagation();if(!cfgOk)return msg(t('cfg'));msg('…');try{await(mode=='in'?signInWithEmailAndPassword:createUserWithEmailAndPassword)(auth,$('#em').value.trim(),$('#pw').value);msg('');$('#pw').value=''}catch(x){msg(err(x))}};
+if(cfgOk){auth=getAuth(initializeApp(firebaseConfig));db=initializeFirestore(auth.app,{localCache:persistentLocalCache()});
+$('#out').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{if(unsub){unsub();unsub=null}
+if(!u){uid=null;K='d2d';S=DEF();$('#auth').hidden=false;$('#out').hidden=true;return render()}
+uid=u.uid;K='d2d_'+uid;$('#auth').hidden=true;$('#out').hidden=false;S=JSON.parse(L[K]||L.d2d||'null')||DEF();render();let first=true;
+unsub=onSnapshot(doc(db,'users',uid),snap=>{if(snap.metadata.hasPendingWrites)return;if(snap.exists()){const c=snap.data().data;if(c!==JSON.stringify(S)){S=JSON.parse(c);L[K]=c;render()}}else if(first)push();first=false})})}
+else $('#auth').hidden=false;
+render();
+</script></body></html>
